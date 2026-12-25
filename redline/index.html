@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Redline">
+<meta name="theme-color" content="#0a0e11">
+<meta name="robots" content="noindex">
+<title>Apollo Redline™</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-192.png">
+<style>
+*{box-sizing:border-box}html,body{height:100%;margin:0}
+body{background:#0a0e11;color:#e6f0ee;font:15px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif;display:flex;align-items:center;justify-content:center;padding:max(20px,env(safe-area-inset-top)) 20px 20px}
+main{width:min(380px,100%);text-align:center}
+img{width:76px;height:76px;border-radius:18px}
+h1{font-size:22px;margin:14px 0 2px;letter-spacing:-.01em}.tag{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#7f918d}
+#msg{min-height:22px;margin:18px 0 10px;color:#a9bab6}#msg.err{color:#ff8a7d}
+#bar{height:6px;border-radius:99px;background:#17211f;overflow:hidden;margin:6px 0 0}#bar i{display:block;height:100%;width:0;background:#29e8a6;transition:width .15s}
+form{text-align:left;margin-top:8px}h2{font-size:15px;margin:0 0 10px}
+label{display:block;margin:10px 0}label span{display:block;font-size:12px;color:#8fa19d;margin-bottom:4px}
+input{width:100%;padding:12px;border-radius:10px;border:1px solid #24322f;background:#10171a;color:inherit;font-size:16px}
+input:focus{outline:2px solid #29e8a6;outline-offset:1px}
+button{font:600 15px system-ui;border-radius:10px;border:0;padding:13px 16px;cursor:pointer;touch-action:manipulation}
+#go{width:100%;background:#29e8a6;color:#04120d;margin-top:8px}#go:disabled{opacity:.6}
+.link{background:none;color:#8fd9c2;padding:10px 4px;font-weight:500;font-size:14px}
+.row{display:flex;justify-content:space-between}
+.sec{background:#17211f;color:#e6f0ee;margin-top:10px}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main>
+  <img src="icon-192.png" alt="">
+  <h1>Apollo Redline™</h1><div class="tag">Apollo Development LLC</div>
+  <div id="msg">Starting…</div>
+  <div id="bar" hidden><i></i></div>
+  <form id="form" hidden autocomplete="on">
+    <h2 id="title">Sign in</h2>
+    <label id="fName" hidden><span>Full name</span><input id="name" autocomplete="name"></label>
+    <label id="fEmail"><span>Email</span><input id="email" type="email" autocomplete="username" autocapitalize="none" spellcheck="false" required></label>
+    <label id="fPass"><span>Password</span><input id="pass" type="password" autocomplete="current-password"></label>
+    <button id="go" type="submit">Sign in</button>
+    <div class="row"><button class="link" id="alt" type="button">New here? Create an account</button><button class="link" id="forgot" type="button">Forgot password</button></div>
+  </form>
+  <button class="sec" id="retry" hidden>Try again</button>
+  <button class="sec" id="out" hidden>Sign in with another account</button>
+</main>
+<script type="module" src="loader.js"></script>
+</body>
+</html>
